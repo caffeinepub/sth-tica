@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Warm cream background palette */
+    --background: 0.975 0.008 70;
+    --foreground: 0.2 0.018 50;
+
+    --card: 0.99 0.005 70;
+    --card-foreground: 0.2 0.018 50;
+
+    --popover: 0.99 0.005 70;
+    --popover-foreground: 0.2 0.018 50;
+
+    /* Dusty rose primary */
+    --primary: 0.52 0.1 10;
+    --primary-foreground: 0.99 0.005 70;
+
+    /* Soft sage secondary */
+    --secondary: 0.93 0.022 145;
+    --secondary-foreground: 0.25 0.04 145;
+
+    --muted: 0.95 0.01 70;
+    --muted-foreground: 0.5 0.025 50;
+
+    /* Sage accent */
+    --accent: 0.9 0.04 145;
+    --accent-foreground: 0.25 0.06 145;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.018 70;
+    --input: 0.9 0.015 70;
+    --ring: 0.52 0.1 10;
+
+    /* Chart colors (warm natural palette) */
+    --chart-1: 0.646 0.12 41;
+    --chart-2: 0.6 0.1 145;
+    --chart-3: 0.398 0.07 70;
+    --chart-4: 0.828 0.08 84;
+    --chart-5: 0.769 0.09 70;
+
+    --sidebar: 0.975 0.008 70;
+    --sidebar-foreground: 0.2 0.018 50;
+    --sidebar-primary: 0.52 0.1 10;
+    --sidebar-primary-foreground: 0.99 0.005 70;
+    --sidebar-accent: 0.93 0.022 145;
+    --sidebar-accent-foreground: 0.25 0.04 145;
+    --sidebar-border: 0.88 0.018 70;
+    --sidebar-ring: 0.52 0.1 10;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--muted-foreground));
+}
